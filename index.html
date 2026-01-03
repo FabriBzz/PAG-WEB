@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bzz | Desarrollo Web Creativo</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{min-height:100vh;background:linear-gradient(135deg,#1f005c,#5b0060,#870160,#ac255e,#ca485c,#e16b5c,#f39060,#ffb56b);color:#fff;overflow-x:hidden}
+    .bubbles{position:fixed;width:100%;height:100%;overflow:hidden;z-index:-1}
+    .bubble{position:absolute;bottom:-150px;background:rgba(255,255,255,.15);border-radius:50%;animation:rise 20s infinite ease-in}
+    @keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}50%{opacity:.7}100%{transform:translateY(-120vh) scale(1.5);opacity:0}}
+    header{text-align:center;padding:80px 20px;animation:fadeIn 2s ease}
+    header h1{font-size:4rem;letter-spacing:4px}
+    header p{font-size:1.3rem;margin-top:10px}
+    nav{display:flex;justify-content:center;gap:25px;padding:15px;background:rgba(0,0,0,.25);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+    nav a{color:#fff;text-decoration:none;font-weight:bold;transition:.3s}
+    nav a:hover{color:#ffd166}
+    section{max-width:1100px;margin:auto;padding:70px 20px;animation:fadeUp 1.5s ease}
+    h2{font-size:2.5rem;margin-bottom:20px}
+    p{font-size:1.05rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+    .card{background:rgba(255,255,255,.15);padding:25px;border-radius:20px;backdrop-filter:blur(10px);transition:transform .4s,box-shadow .4s}
+    .card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+    .price{font-size:2rem;margin:10px 0;color:#ffd166}
+    ul{margin-top:10px;margin-left:18px}
+    li{margin-bottom:6px}
+    .badge{display:inline-block;padding:6px 12px;border-radius:20px;background:linear-gradient(45deg,#ffd166,#ef476f);color:#000;font-weight:bold;margin-bottom:10px}
+    .cta{display:inline-block;padding:15px 30px;border-radius:30px;border:none;font-size:1rem;background:linear-gradient(45deg,#25D366,#128C7E);color:#000;text-decoration:none;cursor:pointer;transition:transform .3s,box-shadow .3s;font-weight:bold}
+    .cta.alt{background:linear-gradient(45deg,#ffd166,#ef476f)}
+    .cta:hover{transform:scale(1.1);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+    footer{text-align:center;padding:25px;background:rgba(0,0,0,.35);margin-top:60px}
+    @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+
+<body>
+
+<div class="bubbles">
+  <div class="bubble" style="width:40px;height:40px;left:10%;animation-duration:18s"></div>
+  <div class="bubble" style="width:70px;height:70px;left:30%;animation-duration:22s"></div>
+  <div class="bubble" style="width:20px;height:20px;left:50%;animation-duration:15s"></div>
+  <div class="bubble" style="width:90px;height:90px;left:70%;animation-duration:25s"></div>
+  <div class="bubble" style="width:50px;height:50px;left:85%;animation-duration:20s"></div>
+</div>
+
+<header>
+  <h1>BZZ</h1>
+  <p>Webs modernas • Creativas • Animadas</p>
+</header>
+
+<nav>
+  <a href="#info">Info</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#precios">Precios</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="info">
+  <h2>¿Qué hacemos?</h2>
+  <p>
+    En <strong>Bzz</strong> creamos páginas web de cualquier tipo: Counter-Strike,
+    gaming, clanes, proyectos personales, negocios y más.
+    Usamos HTML, CSS y JavaScript con diseño moderno y animaciones.
+  </p>
+</section>
+
+<section id="servicios">
+  <h2>Tipos de páginas</h2>
+  <div class="cards">
+    <div class="card"><h3>Gaming / Counter-Strike</h3></div>
+    <div class="card"><h3>Web Informativa</h3></div>
+    <div class="card"><h3>Landing Page</h3></div>
+    <div class="card"><h3>Diseño Animado</h3></div>
+  </div>
+</section>
+
+<section id="precios">
+  <h2>Precios</h2>
+  <p>El precio depende del diseño. Pago únicamente por <strong>Mercado Pago</strong>.</p>
+
+  <div class="cards" style="margin-top:25px">
+
+    <div class="card">
+      <span class="badge">BÁSICO</span>
+      <h3>Página Básica</h3>
+      <div class="price">$1.000 ARS</div>
+      <ul>
+        <li>Diseño simple</li>
+        <li>Secciones informativas</li>
+        <li>Responsive</li>
+      </ul>
+      <br>
+      <a class="cta" href="basico.html">VER BÁSICO</a>
+    </div>
+
+    <div class="card">
+      <span class="badge">AVANZADO</span>
+      <h3>Página Avanzada</h3>
+      <div class="price">$2.000 – $2.500 ARS</div>
+      <ul>
+        <li>Animaciones avanzadas</li>
+        <li>JavaScript interactivo</li>
+        <li>Ideal gaming / Counter-Strike</li>
+      </ul>
+      <br>
+      <a class="cta alt" href="avanzada.html">VER AVANZADO</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Contacto directo por WhatsApp. Pago solo por Mercado Pago.</p>
+  <br>
+  <a class="cta" target="_blank"
+     href="https://wa.me/542634742694?text=HOLA%20ME%20INTERESA%20CREAR%20UNA%20P%C3%81GINA">
+    📲 Escribirme por WhatsApp
+  </a>
+  <p style="margin-top:15px">Número: +54 2634 742694</p>
+</section>
+
+<footer>
+  <p>© 2026 Bzz | Diseño Web Creativo</p>
+</footer>
+
+</body>
+</html>
